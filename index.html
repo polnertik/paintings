@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="format-detection" content="telephone=no">
+    <title>Обо мне — Полина Нертик, художник</title>
+    <meta name="description" content="Полина Нертик — художник из Санкт-Петербурга. Живопись, вода и история Невы.">
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            background-color: #3B3A39;
+            color: #9C9994;
+            font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-weight: 400;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 48px 44px 56px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Заголовок страницы */
+        h1 {
+            font-size: 24px;
+            font-weight: 400;
+            color: #9C9994;
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        /* Карточки фотографий в оригинальных пропорциях */
+        .photo-card {
+            width: 100%;
+            border: 4px solid #141414;
+            border-radius: 52px;
+            overflow: hidden;
+            background-color: #141414;
+            margin-bottom: 36px;
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Основной текст */
+        .bio-text {
+            width: 100%;
+            text-align: center;
+            font-size: 16px;
+            line-height: 1.58;
+            color: #9C9994;
+            margin-top: 4px;
+            margin-bottom: 40px;
+            font-weight: 400;
+        }
+
+        /* Нейтральная серо-бирюзовая ссылка в тон тексту */
+        .subtle-link {
+            color: #699396;
+            text-decoration: none;
+            transition: opacity 0.2s ease;
+        }
+
+        .subtle-link:hover {
+            opacity: 0.8;
+        }
+
+        /* Подвал */
+        footer {
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+            margin-top: 12px;
+        }
+
+        .contacts {
+            font-size: 15px;
+            line-height: 1.65;
+            color: #9C9994;
+        }
+
+        .legal-links {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .legal-links a {
+            color: #7D7B77;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .legal-links a:hover {
+            color: #9C9994;
+        }
+
+        .legal-info {
+            font-size: 12px;
+            line-height: 1.6;
+            color: #7D7B77;
+        }
+
+        /* Защита от авто-ссылок Safari на цифры */
+        .legal-info a[href^="tel"] {
+            color: inherit;
+            text-decoration: none;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <main class="container">
+        <h1>Обо мне.</h1>
+
+        <!-- 1. Детский рисунок -->
+        <figure class="photo-card">
+            <img src="01-self-portrait.webp" alt="Детский автопортрет Полины Нертик на бумаге">
+        </figure>
+
+        <!-- 2. Портрет со свитком -->
+        <figure class="photo-card">
+            <img src="02-artist-portrait.jpg" alt="Черно-белый портрет художника Полины Нертик">
+        </figure>
+
+        <!-- 3. Набережная и мост -->
+        <figure class="photo-card">
+            <img src="03-neva-bridge.jpg" alt="Вид на Неву и мост в Санкт-Петербурге">
+        </figure>
+
+        <!-- Текст о художнике -->
+        <p class="bio-text">
+            Я пишу тихую воду города, в котором живу с 12 лет. Моё детство прошло у совсем другой <a href="https://bandcamp.com" class="subtle-link" target="_blank" rel="noopener noreferrer">воды</a> — бескрайней, свободно бушующей, необитой камнем. Поэтому и эту часто представляю в её далёком детстве-отрочестве, когда она только прорвалась буйным потоком из ещё безымянного озера Альдога в Балтику, завела себе стайку трехметровых атлантических осетров и жила сама по себе водичка, своя собственная. Я всё ещё люблю крутить колесико громкости на пустой радиоволне, имитируя шум прибоя, который будил меня каждое лето в палатке, но в моей живописи того моря нет. Потому что я всё ещё его боюсь. Если деревья давно уже не такие большие, то с ним всё наоборот. Теперь это страдающий гигант, начало и конец всего моего мира.
+        </p>
+
+        <!-- 4. Детство у моря -->
+        <figure class="photo-card">
+            <img src="04-childhood-sea.jpg" alt="Воспоминания о море в детстве">
+        </figure>
+
+        <!-- 5. На яхте -->
+        <figure class="photo-card">
+            <img src="05-sail-boat.jpg" alt="На парусной яхте на воде">
+        </figure>
+    </main>
+
+    <footer>
+        <div class="contacts">
+            <div>инстаграм*: @polnertik</div>
+            <div>телеграм: <a href="https://t.me" class="subtle-link" target="_blank" rel="noopener noreferrer">polnertik</a></div>
+            <div>имейл: polnertik@gmail.com</div>
+        </div>
+
+        <div class="legal-links">
+            <a href="privacy.html">Политика Конфиденциальности.</a>
+            <a href="consent.html">Согласие на обработку данных.</a>
+        </div>
+
+        <div class="legal-info">
+            <div>Самозанятый Нертик Полина Андреевна</div>
+            <div>ИНН: 250810815048</div>
+            <div>*Запрещён на территории РФ.</div>
+            <div>Иконки от <a href="https://icons8.ru" target="_blank" rel="noopener">Icons8</a></div>
+            <div>© <span id="year"></span> Нертик Полина Андреевна</div>
+            <div>Информация на сайте не является публичной офертой.</div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+
+</body>
+</html>
