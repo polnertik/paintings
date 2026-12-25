@@ -57,6 +57,90 @@
             pointer-events: none;
         }
 
+        /* Плавающее меню в правом верхнем углу */
+        .floating-menu {
+            position: fixed;
+            top: 44px;
+            right: 7px;
+            z-index: 1000;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .menu-dropdown {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            padding: 12px 10px;
+            margin-right: 6px;
+            background-color: rgba(184, 181, 176, 0.22);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 26px;
+            opacity: 0;
+            transform: translateX(10px) scale(0.95);
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .floating-menu.open .menu-dropdown {
+            opacity: 1;
+            transform: translateX(0) scale(1);
+            pointer-events: auto;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            text-decoration: none;
+            transition: opacity 0.2s ease, transform 0.15s ease;
+        }
+
+        .menu-item:active {
+            transform: scale(0.92);
+        }
+
+        .menu-item img {
+            width: 32px;
+            height: 32px;
+            display: block;
+            object-fit: contain;
+        }
+
+        .menu-item.active {
+            opacity: 0.32;
+            pointer-events: none;
+            cursor: default;
+        }
+
+        .menu-toggle {
+            background: none;
+            border: none;
+            padding: 0;
+            width: 30px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: transform 0.2s ease;
+        }
+
+        .menu-toggle:active {
+            transform: scale(0.9);
+        }
+
+        .menu-toggle img {
+            width: 30px;
+            height: 30px;
+            display: block;
+            object-fit: contain;
+        }
+
         /* Основной контент (плавно проявляется снизу) */
         .page-wrapper {
             width: 100%;
@@ -189,6 +273,24 @@
  loop autoplay></dotlottie-player>
     </div>
 
+    <!-- Плавающее меню -->
+    <nav class="floating-menu" id="floatingMenu" aria-label="Навигация по сайту">
+        <div class="menu-dropdown" id="menuDropdown">
+            <a href="about.html" class="menu-item active" aria-current="page" title="Обо мне">
+                <img src="about-icon-96.png" alt="Обо мне">
+            </a>
+            <a href="delivery-info.html" class="menu-item" title="Доставка и оплата">
+                <img src="delivery-info-icon-96.png" alt="Доставка и оплата">
+            </a>
+            <a href="index.html" class="menu-item" title="Каталог">
+                <img src="room-icon-96.png" alt="Каталог и примерка">
+            </a>
+        </div>
+        <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">
+            <img src="menu-icon-96.png" alt="Меню">
+        </button>
+    </nav>
+
     <div class="page-wrapper" id="pageWrapper">
         <main class="container">
             <h1>Обо мне.</h1>
@@ -266,6 +368,35 @@
 
         // Страховка: если шрифт или скрипт грузится слишком долго, открываем страницу через 3.5 секунды
         setTimeout(revealPage, 3500);
+                // Логика работы плавающего меню
+        const floatingMenu = document.getElementById('floatingMenu');
+        const menuToggle = document.getElementById('menuToggle');
+        const menuItems = document.querySelectorAll('.menu-item');
+
+        menuToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isOpen = floatingMenu.classList.toggle('open');
+            menuToggle.setAttribute('aria-expanded', isOpen);
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!floatingMenu.contains(e.target) && floatingMenu.classList.contains('open')) {
+                floatingMenu.classList.remove('open');
+                menuToggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        menuItems.forEach(item => {
+            item.addEventListener('click', function(e) {
+                if (this.classList.contains('active')) {
+                    e.preventDefault();
+                    return;
+                }
+                menuItems.forEach(el => el.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
     </script>
 
 </body>
