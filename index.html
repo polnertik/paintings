@@ -141,6 +141,51 @@
             object-fit: contain;
         }
 
+        /* Плавающая кнопка радио в левом верхнем углу */
+        .radio-btn {
+            position: fixed;
+            top: 48px;
+            left: 6px; /* Ровно по центру левого коридора 44px (6 + 32 + 6) */
+            z-index: 1000;
+            background: none;
+            border: none;
+            padding: 0;
+            width: 32px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+        }
+
+        .radio-btn:active {
+            transform: scale(0.86);
+        }
+
+        .radio-btn img {
+            width: 32px;
+            height: 32px;
+            display: block;
+            object-fit: contain;
+        }
+
+        /* Мягкая пульсация при включённом звуке */
+        .radio-btn.playing {
+            animation: radioPulse 2.8s ease-in-out infinite;
+        }
+
+        @keyframes radioPulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.72;
+            }
+        }
+
         /* Основной контент (плавно проявляется снизу) */
         .page-wrapper {
             width: 100%;
@@ -291,6 +336,12 @@
         </button>
     </nav>
 
+    <!-- Кнопка звука радио/прибоя -->
+    <button class="radio-btn" id="radioBtn" aria-label="Включить звук прибоя" aria-pressed="false" title="Звук прибоя">
+        <img src="radio-icon-96.png" alt="Радио">
+    </button>
+    <audio id="oceanAudio" src="ocean-shore.mp3" loop preload="auto"></audio>
+
     <div class="page-wrapper" id="pageWrapper">
         <main class="container">
             <h1>Обо мне.</h1>
@@ -414,6 +465,44 @@
                     e.preventDefault();
                 }
             });
+        });
+
+        // Логика работы кнопки радио с плавным нарастанием и затуханием звука
+        const radioBtn = document.getElementById('radioBtn');
+        const oceanAudio = document.getElementById('oceanAudio');
+        let fadeInterval = null;
+
+        function fadeAudio(targetVolume, onComplete) {
+            clearInterval(fadeInterval);
+            const step = 0.05;
+            fadeInterval = setInterval(() => {
+                if (Math.abs(oceanAudio.volume - targetVolume) <= step) {
+                    oceanAudio.volume = targetVolume;
+                    clearInterval(fadeInterval);
+                    if (onComplete) onComplete();
+                } else if (oceanAudio.volume < targetVolume) {
+                    oceanAudio.volume = Math.min(1, oceanAudio.volume + step);
+                } else {
+                    oceanAudio.volume = Math.max(0, oceanAudio.volume - step);
+                }
+            }, 35);
+        }
+
+        radioBtn.addEventListener('click', () => {
+            if (oceanAudio.paused) {
+                oceanAudio.volume = 0;
+                oceanAudio.play().then(() => {
+                    radioBtn.classList.add('playing');
+                    radioBtn.setAttribute('aria-pressed', 'true');
+                    fadeAudio(0.75); // Комфортная громкость 75%
+                }).catch(() => {});
+            } else {
+                radioBtn.classList.remove('playing');
+                radioBtn.setAttribute('aria-pressed', 'false');
+                fadeAudio(0, () => {
+                    oceanAudio.pause();
+                });
+            }
         });
 
 
