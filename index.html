@@ -494,7 +494,7 @@
                 oceanAudio.play().then(() => {
                     radioBtn.classList.add('playing');
                     radioBtn.setAttribute('aria-pressed', 'true');
-                    fadeAudio(0.25); // Комфортная громкость 75%
+                    fadeAudio(0.00); // Комфортная громкость 75%
                 }).catch(() => {});
             } else {
                 radioBtn.classList.remove('playing');
