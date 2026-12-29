@@ -334,52 +334,62 @@
             const preloader = document.getElementById('preloader');
             const pageWrapper = document.getElementById('pageWrapper');
             if (!preloader.classList.contains('hidden')) {
-            preloader.classList.add('hidden');
-            pageWrapper.classList.add('visible');
+                preloader.classList.add('hidden');
+                pageWrapper.classList.add('visible');
             }
-            }
-            window.addEventListener('load', () => {
+        }
+
+        window.addEventListener('load', () => {
             setTimeout(revealPage, 400);
-            });
-            setTimeout(revealPage, 3500);
-            // Логика плавающего меню и синхронизация при кнопке "Назад"
-            const floatingMenu = document.getElementById('floatingMenu');
-            const menuToggle = document.getElementById('menuToggle');
-            const menuItems = document.querySelectorAll('.menu-item');
-            menuToggle.addEventListener('click', (e) => {
+        });
+        setTimeout(revealPage, 3500);
+
+        // Логика плавающего меню и синхронизация при кнопке "Назад"
+        const floatingMenu = document.getElementById('floatingMenu');
+        const menuToggle = document.getElementById('menuToggle');
+        const menuItems = document.querySelectorAll('.menu-item');
+
+        menuToggle.addEventListener('click', (e) => {
             e.stopPropagation();
             const isOpen = floatingMenu.classList.toggle('open');
             menuToggle.setAttribute('aria-expanded', isOpen);
-            });
-            document.addEventListener('click', (e) => {
+        });
+
+        document.addEventListener('click', (e) => {
             if (!floatingMenu.contains(e.target) && floatingMenu.classList.contains('open')) {
-            floatingMenu.classList.remove('open');
-            menuToggle.setAttribute('aria-expanded', 'false');
+                floatingMenu.classList.remove('open');
+                menuToggle.setAttribute('aria-expanded', 'false');
             }
-            });
-            function syncActiveMenuItem() {
+        });
+
+        function syncActiveMenuItem() {
             const currentPath = window.location.pathname.split('/').pop() || 'index.html';
             menuItems.forEach(item => {
-            const itemHref = item.getAttribute('href');
-            if (itemHref === currentPath) {
-            item.classList.add('active');
-            item.setAttribute('aria-current', 'page');
-            } else {
-            item.classList.remove('active');
-            item.removeAttribute('aria-current');
-            }
+                const itemHref = item.getAttribute('href');
+                if (itemHref === currentPath) {
+                    item.classList.add('active');
+                    item.setAttribute('aria-current', 'page');
+                } else {
+                    item.classList.remove('active');
+                    item.removeAttribute('aria-current');
+                }
             });
-            }
-            window.addEventListener('pageshow', () => {
+        }
+
+        window.addEventListener('pageshow', () => {
             syncActiveMenuItem();
             floatingMenu.classList.remove('open');
             menuToggle.setAttribute('aria-expanded', 'false');
-            });
-            menuItems.forEach(item => {
+        });
+
+        menuItems.forEach(item => {
             item.addEventListener('click', function(e) {
-            if (this.classList.contains('active')) {
-            e.preventDefault();
-            }
+                if (this.classList.contains('active')) {
+                    e.preventDefault();
+                }
             });
-            });
-            
+        });
+    </script>
+
+</body>
+</html>
